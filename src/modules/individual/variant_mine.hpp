@@ -112,6 +112,19 @@ inline std::string validate(const Input& in) {
     return "";
 }
 
+// Нахождение номинальной YTM методом половинного деления.
+inline double solveYtm(double face, double coupon, int m, int n, double price) {
+    double low = MIN_YTM, high = MAX_YTM;
+    for (int i = 0; i < ITERATIONS; ++i) {
+        double mid = (low + high) / 2.0;
+        if (bondPrice(face, coupon, m, n, mid) > price)
+            low = mid;
+        else
+            high = mid;
+    }
+    return (low + high) / 2.0;
+}
+
 // Вызывается только после успешной validate().
 inline Output calculate(const Input& in) {
     const auto& v = in.values;
@@ -125,15 +138,7 @@ inline Output calculate(const Input& in) {
         out.bond_price = bondPrice(face, coupon, m, n, out.ytm_percent);
     } else {
         out.bond_price = v.at("purchase_price");
-        double low = MIN_YTM, high = MAX_YTM;
-        for (int i = 0; i < ITERATIONS; ++i) {
-            double mid = (low + high) / 2.0;
-            if (bondPrice(face, coupon, m, n, mid) > out.bond_price)
-                low = mid;
-            else
-                high = mid;
-        }
-        out.ytm_percent = (low + high) / 2.0;
+        out.ytm_percent = solveYtm(face, coupon, m, n, out.bond_price);
     }
     return out;
 }

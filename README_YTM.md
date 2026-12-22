@@ -4,7 +4,7 @@
 
 ## Сборка
 Из корня проекта:
-macOS: установить Xcode Command Line Tools (xcode-select --install); при наличии CMake:
+macOS: установить Xcode Command Line Tools (xcode-select --install); при наличии CMake 3.14+:
 ```sh
 cmake -S . -B build
 cmake --build build
