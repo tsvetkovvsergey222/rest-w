@@ -4,7 +4,7 @@
 
 ## Сборка
 Из корня проекта:
-macOS: установить Xcode Command Line Tools (xcode-select --install); при наличии CMake 3.14+:
+macOS: установить Xcode Command Line Tools (xcode-select --install); при наличии CMake 3.15+:
 ```sh
 cmake -S . -B build
 cmake --build build
@@ -17,7 +17,7 @@ cmake -S . -B build
 cmake --build build --config Release
 .\build\Release\rest_server.exe
 ```
-Для Windows 10/11 требуется установленный Windows SDK с компонентами C++: используется штатная библиотека winsqlite3 (без отдельной DLL). Запускать из корня проекта для data/rest.db.
+На Windows 10/11 загрузчик использует встроенную winsqlite3.dll; при необходимости может загрузить sqlite3.dll рядом с exe. MSVC собирает проект со статической CRT. Запускать из корня проекта для data/rest.db.
 Linux: необходимы компилятор C++17, CMake, libsqlite3-dev. 
 Открыть frontend/index.html в браузере (локальный файл), выбрать Login, затем «calc individual»; заменить входные параметры, отправить. Сайт обращается по HTTP на localhost:8080.
 Сервер создаёт демонстрационные учётные записи (имя равно паролю): user1, admin1, owner1. Только для локального учебного запуска.

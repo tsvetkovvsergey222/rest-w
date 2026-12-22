@@ -2,7 +2,7 @@
 
 [![C++ Build and Tests](https://github.com/tsvetkovvsergey222/rest-w/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/tsvetkovvsergey222/rest-w/actions/workflows/ci.yml)
 
-Курсовой проект по программированию на C++17 на основе учебного REST-сервера [mal-corp/rest-c](https://github.com/mal-corp/rest-c). Поддерживает расчёт годовой доходности по цене и обратный расчёт цены по заданной доходности.
+Курсовой проект Цветкова С. Д. по программированию на C++17 на основе учебного REST-сервера [mal-corp/rest-c](https://github.com/mal-corp/rest-c). Поддерживает расчёт годовой доходности по цене и обратный расчёт цены по заданной доходности.
 
 - [Инструкция по сборке, запуску, параметрам и тестированию](README_YTM.md)
 - [Индивидуальный расчётный модуль](src/modules/individual/variant_mine.hpp)
@@ -18,7 +18,7 @@ cmake --build build --config Release
 ctest --test-dir build -C Release --output-on-failure
 ```
 
-GitHub Actions запускает сборку, CTest и HTTP-регрессию на Windows, Linux и macOS. Четыре известные ошибки исходной системы авторизации отдельно перечислены в `tests/ci_http.py`; новые отклонения приводят к ошибке CI. Сам REST-сервер запускается локально, GitHub Actions не является постоянно работающим хостингом.
+GitHub Actions запускает сборку, CTest и HTTP-регрессию на Windows и Linux при каждом push; macOS доступна при ручном запуске workflow. Четыре известные ошибки исходной системы авторизации отдельно перечислены в `tests/ci_http.py`; новые отклонения приводят к ошибке CI. Сам REST-сервер запускается локально, GitHub Actions не является постоянно работающим хостингом.
 
 Сервер предназначен для локального учебного запуска, не для публикации работающего сервиса в Интернете. Не используйте реальные пароли.
 
@@ -26,7 +26,7 @@ GitHub Actions запускает сборку, CTest и HTTP-регрессию
 
 # Описание проекта (REST-API C++ RBAC)
 
-Проект собирается **без внешних зависимостей** (кроме SQLite) и работает
+Проект собирается **без внешних зависимостей** (кроме SQLite) и предназначен для запуска
 на Windows, Linux и macOS
 
 [ТЗ для индивидуального выполнения](https://github.com/mal-corp/rest-c/blob/main/src/modules/individual/README.md)

@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.14)
+cmake_minimum_required(VERSION 3.15)
 project(rest_c_server VERSION 1.0)
 
 # ----------------------------------------------------------------------------
@@ -6,6 +6,11 @@ project(rest_c_server VERSION 1.0)
 # ----------------------------------------------------------------------------
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+# Static MSVC runtime prevents mismatches with the runner redistributable.
+if(MSVC)
+    set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+endif()
 
 # ----------------------------------------------------------------------------
 # Собираем все .cpp и .hpp файлы проекта
@@ -23,8 +28,8 @@ target_link_libraries(rest_server PRIVATE Threads::Threads)
 # Платформенные зависимости
 # ----------------------------------------------------------------------------
 if(WIN32)
-    # Windows SDK: сокеты и системная SQLite (Windows 10/11)
-    target_link_libraries(rest_server PRIVATE ws2_32 winsqlite3)
+    # Windows: сокеты; SQLite загружается динамически из winsqlite3.dll.
+    target_link_libraries(rest_server PRIVATE ws2_32)
 else()
     # Linux / macOS: системная SQLite
     find_package(SQLite3 REQUIRED)
