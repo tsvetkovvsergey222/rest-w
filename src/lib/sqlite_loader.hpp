@@ -45,8 +45,8 @@ extern "C" {
     inline bool load_sqlite_dll() {
         // Сначала пробуем sqlite3.dll (стандартное имя),
         // потом winsqlite3.dll (встроена в Windows 10+).
-        HMODULE h = LoadLibraryA("sqlite3.dll");
-        if (!h) h = LoadLibraryA("winsqlite3.dll");
+        HMODULE h = LoadLibraryExW(L"winsqlite3.dll", nullptr, LOAD_LIBRARY_SEARCH_SYSTEM32);
+        if (!h) h = LoadLibraryA("sqlite3.dll");
         if (!h) {
             std::cerr << "[FATAL] sqlite3.dll not found. "
                          "Place it next to the .exe." << std::endl;

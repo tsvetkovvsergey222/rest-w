@@ -15,7 +15,7 @@ jobs:
       fail-fast: false
       matrix:
         # macOS: optional manual run; hosted runner was unavailable during verification.
-        os: ${{ fromJSON(github.event_name == 'workflow_dispatch' && '["windows-latest","ubuntu-latest","macos-latest"]' || '["windows-latest","ubuntu-latest"]') }}
+        os: ${{ fromJSON(github.event_name == 'workflow_dispatch' && '["windows-2022","ubuntu-latest","macos-latest"]' || '["windows-2022","ubuntu-latest"]') }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
 

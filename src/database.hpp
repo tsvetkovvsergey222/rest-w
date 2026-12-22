@@ -16,6 +16,7 @@
 #include <mutex>
 #include <iostream>
 #include <ctime>
+#include <filesystem>
 #include "lib/sqlite_loader.hpp"
 #include "crypto.hpp"
 
@@ -131,17 +132,20 @@ inline std::string future_iso(int seconds) {
 // Инициализация БД: схема + стартовые пользователи.
 // ---------------------------------------------------------------------------
 inline bool init_database() {
-#if defined(_WIN32)
-    system("if not exist data mkdir data");
-#else
-    system("mkdir -p data");
-#endif
+    std::error_code dir_error;
+    std::filesystem::create_directories("data", dir_error);
+    if (dir_error) {
+        std::cerr << "[DB] cannot create data directory: " << dir_error.message() << std::endl;
+        return false;
+    }
+    std::cerr << "[START] data directory ready" << std::endl;
 
     if (sqlite3_open("data/rest.db", &db) != 0) {
         std::cerr << "[DB] cannot open data/rest.db" << std::endl;
         return false;
     }
 
+    std::cerr << "[START] SQLite database opened" << std::endl;
     sqlite3_exec(db, "PRAGMA busy_timeout=3000;", nullptr, nullptr, nullptr);
 
     sqlite3_exec(db,
@@ -167,6 +171,7 @@ inline bool init_database() {
         "  message TEXT);",
         nullptr, nullptr, nullptr);
 
+    std::cerr << "[START] schema initialized" << std::endl;
     const char* seeds[][3] = {
         {"owner1", "owner1", "owner"},
         {"admin1", "admin1", "admin"},
