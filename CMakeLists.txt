@@ -23,8 +23,8 @@ target_link_libraries(rest_server PRIVATE Threads::Threads)
 # Платформенные зависимости
 # ----------------------------------------------------------------------------
 if(WIN32)
-    # Windows: сокеты линкуются отдельно
-    target_link_libraries(rest_server PRIVATE ws2_32)
+    # Windows SDK: сокеты и системная SQLite (Windows 10/11)
+    target_link_libraries(rest_server PRIVATE ws2_32 winsqlite3)
 else()
     # Linux / macOS: системная SQLite
     find_package(SQLite3 REQUIRED)

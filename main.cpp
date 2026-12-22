@@ -17,9 +17,11 @@
 
 int main() {
     // ---- 1. Инициализация ----
+    std::cerr << "[START] SQLite initialization" << std::endl;
     if (!load_sqlite_dll()) { std::cerr << "[FATAL] SQLite loader failed\n"; return 1; }
     if (!init_database())   { std::cerr << "[FATAL] Database init failed\n"; return 1; }
 
+    std::cerr << "[START] Database ready" << std::endl;
     sqlite3_exec(db, "DELETE FROM sessions;", nullptr, nullptr, nullptr);
 
     // ---- 2. Создаём сервер ----

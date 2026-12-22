@@ -17,7 +17,7 @@ cmake -S . -B build
 cmake --build build --config Release
 .\build\Release\rest_server.exe
 ```
-Если SQLite не загрузилась, использовать 64-разрядную sqlite3.dll соответствующей архитектуры рядом с exe; Windows 10+ также поддерживается встроенная winsqlite3.dll исходным загрузчиком. Запускать из корня проекта для data/rest.db.
+Для Windows 10/11 требуется установленный Windows SDK с компонентами C++: используется штатная библиотека winsqlite3 (без отдельной DLL). Запускать из корня проекта для data/rest.db.
 Linux: необходимы компилятор C++17, CMake, libsqlite3-dev. 
 Открыть frontend/index.html в браузере (локальный файл), выбрать Login, затем «calc individual»; заменить входные параметры, отправить. Сайт обращается по HTTP на localhost:8080.
 Сервер создаёт демонстрационные учётные записи (имя равно паролю): user1, admin1, owner1. Только для локального учебного запуска.
