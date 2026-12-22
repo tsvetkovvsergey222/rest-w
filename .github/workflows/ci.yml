@@ -40,6 +40,14 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Provide SQLite DLL (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $dll = Join-Path $env:pythonLocation 'DLLs/sqlite3.dll'
+          if (-not (Test-Path $dll)) { throw 'SQLite DLL not found in installed Python' }
+          Copy-Item $dll build/Release/sqlite3.dll
+
       - name: Run HTTP checks (Windows)
         if: runner.os == 'Windows'
         run: python tests/ci_http.py build/Release/rest_server.exe

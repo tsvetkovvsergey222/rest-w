@@ -35,7 +35,7 @@ with tempfile.TemporaryDirectory() as tmp, (evidence / f"{mode}-server.log").ope
     p = subprocess.Popen([binary], cwd=tmp, stdout=log, stderr=subprocess.STDOUT)
     try:
         for i in range(60):
-            if p.poll() is not None: raise RuntimeError("Server exited")
+            if p.poll() is not None: raise RuntimeError(f"Server exited with code {p.returncode}")
             try:
                 with urlopen("http://127.0.0.1:8080/health",timeout=0.2) as r: break
             except OSError: time.sleep(0.1)
