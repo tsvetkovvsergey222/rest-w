@@ -18,8 +18,12 @@ known = {
 binary = pathlib.Path(sys.argv[1]).resolve()
 script = pathlib.Path(__file__).with_name("http_checks.py").resolve()
 with tempfile.TemporaryDirectory() as output:
-    subprocess.run([sys.executable, str(script), str(binary), "ytm", output],
-                   check=True)
+    completed = subprocess.run([sys.executable, str(script), str(binary), "ytm", output])
+    if completed.returncode:
+        log = pathlib.Path(output) / "ytm-server.log"
+        if log.exists():
+            print("Server log:\n" + log.read_text(encoding="utf-8", errors="replace"))
+        raise SystemExit(completed.returncode)
     records = json.loads((pathlib.Path(output) / "ytm-http.json").read_text(
         encoding="utf-8"))
     if len(records) != 39 or len({r["name"] for r in records}) != 39:
