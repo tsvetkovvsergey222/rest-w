@@ -81,6 +81,8 @@ with tempfile.TemporaryDirectory() as tmp, (evidence / f"{mode}-server.log").ope
         request("Own password","PUT",api+"/auth/users/password",200,{"username":"user1","new_password":"user1"},u)
         request("User changes other","PUT",api+"/auth/users/password",403,{"username":"course_test","new_password":"newpass"},u)
         request("Admin changes user","PUT",api+"/auth/users/password",200,{"username":"course_test","new_password":"newpass"},a)
+        request("Admin changes owner","PUT",api+"/auth/users/password",403,{"username":"owner1","new_password":"owner1"},a)
+        request("Password nonexistent user","PUT",api+"/auth/users/password",404,{"username":"missing_course_user","new_password":"newpass"},o)
         request("Delete missing","DELETE",api+"/auth/users",404,{"username":"missing_course_user"},a)
         request("Delete owner protected","DELETE",api+"/auth/users",400,{"username":"owner1"},o)
         request("Delete test account","DELETE",api+"/auth/users",200,{"username":"course_test"},a)
