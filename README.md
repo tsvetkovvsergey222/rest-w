@@ -1,11 +1,24 @@
 # Калькулятор доходности облигаций к погашению (YTM)
 
+[![C++ Build and Tests](https://github.com/tsvetkovvsergey222/rest-w/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/tsvetkovvsergey222/rest-w/actions/workflows/ci.yml)
+
 Курсовой проект по программированию на C++17 на основе учебного REST-сервера [mal-corp/rest-c](https://github.com/mal-corp/rest-c). Поддерживает расчёт годовой доходности по цене и обратный расчёт цены по заданной доходности.
 
 - [Инструкция по сборке, запуску, параметрам и тестированию](README_YTM.md)
 - [Индивидуальный расчётный модуль](src/modules/individual/variant_mine.hpp)
 - [Автоматические тесты](src/modules/individual/variant_tests.hpp)
 - [Веб-клиент](frontend/index.html)
+- [GitHub Actions — сборка и проверки](https://github.com/tsvetkovvsergey222/rest-w/actions)
+
+### Проверка C++ через CMake
+
+```sh
+cmake -S . -B build -DBUILD_TESTING=ON
+cmake --build build --config Release
+ctest --test-dir build -C Release --output-on-failure
+```
+
+GitHub Actions запускает сборку, CTest и HTTP-регрессию на Windows, Linux и macOS. Четыре известные ошибки исходной системы авторизации отдельно перечислены в `tests/ci_http.py`; новые отклонения приводят к ошибке CI. Сам REST-сервер запускается локально, GitHub Actions не является постоянно работающим хостингом.
 
 Сервер предназначен для локального учебного запуска, не для публикации работающего сервиса в Интернете. Не используйте реальные пароли.
 

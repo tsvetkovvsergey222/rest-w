@@ -2,6 +2,7 @@
 Usage: python3 tests/http_checks.py /path/to/rest_server [baseline|ytm] output_dir
 """
 import json, os, pathlib, sqlite3, subprocess, sys, tempfile, time
+from contextlib import closing
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 
@@ -88,7 +89,7 @@ with tempfile.TemporaryDirectory() as tmp, (evidence / f"{mode}-server.log").ope
         request("Delete test account","DELETE",api+"/auth/users",200,{"username":"course_test"},a)
         request("Logout","POST",api+"/auth/logout",200,token=u)
         request("Profile after logout","GET",api+"/auth/profile",401,token=u)
-        with sqlite3.connect(pathlib.Path(tmp)/"data/rest.db") as db:
+        with closing(sqlite3.connect(pathlib.Path(tmp)/"data/rest.db")) as db:
             rows=db.execute("SELECT input_json,result_json FROM works ORDER BY id").fetchall()
             (evidence/f"{mode}-works.json").write_text(json.dumps([{"input":json.loads(i),"result":json.loads(r)} for i,r in rows],indent=2),encoding="utf-8")
     finally:
