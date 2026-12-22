@@ -352,11 +352,12 @@ const PRESETS = {
   "calc-ind": {
     method: "POST", url: API + "/works/calc-individual",
     body: JSON.stringify({
-      marketing_spend: 10000.0,
-      attributed_revenue: 25000.0,
-      agency_fee: 1500.0,
-      production_cost: 500.0,
-      period_days: 30
+      mode: 1,
+      face_value: 1000,
+      coupon_rate_percent: 8,
+      payments_per_year: 2,
+      periods: 4,
+      purchase_price: 964.5404949583
     }, null, 2)
   },
   "works-hist-ind": {
